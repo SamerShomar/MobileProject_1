@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme for Dark Mode -->
+    <style name="Theme.MyApplication" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color (Desaturated for Dark Mode) -->
+        <item name="colorPrimary">#93C5FD</item> <!-- Light Blue -->
+        <item name="colorPrimaryVariant">#1E3A8A</item>
+        <item name="colorOnPrimary">#0F172A</item>
+        
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">#2DD4BF</item> <!-- Light Teal -->
+        <item name="colorOnSecondary">#0F172A</item>
+        
+        <!-- Background and Surface -->
+        <item name="android:windowBackground">#0F172A</item>
+        <item name="android:statusBarColor">#0F172A</item>
+        
+        <!-- Global Card Styling -->
+        <item name="cardViewStyle">@style/Widget.MaterialComponents.CardView</item>
+
+        <!-- Material 3 Rounded Corners for Images -->
+        <item name="shapeAppearanceOverlay">@style/CircleImage</item>
+    </style>
+</resources>

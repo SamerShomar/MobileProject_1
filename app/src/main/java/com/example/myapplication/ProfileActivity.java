@@ -1,0 +1,152 @@
+package com.example.myapplication;
+
+import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.myapplication.database.DatabaseHelper;
+import com.example.myapplication.models.User;
+import com.example.myapplication.utils.SessionManager;
+import com.google.android.material.textfield.TextInputEditText;
+
+import java.io.IOException;
+import java.util.Calendar;
+
+public class ProfileActivity extends AppCompatActivity {
+
+    private ImageView ivProfile;
+    private TextInputEditText etName, etPhone, etBirthdate, etPassword;
+    private Button btnUpdate;
+    private DatabaseHelper dbHelper;
+    private SessionManager sessionManager;
+    private User currentUser;
+    private Uri selectedImageUri;
+
+    private final ActivityResultLauncher<Intent> pickImageLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    selectedImageUri = result.getData().getData();
+                    ivProfile.setImageURI(selectedImageUri);
+                }
+            }
+    );
+
+    private final ActivityResultLauncher<Intent> captureImageLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    Bundle extras = result.getData().getExtras();
+                    Bitmap imageBitmap = (Bitmap) extras.get("data");
+                    ivProfile.setImageBitmap(imageBitmap);
+                    // For simplicity in this academic project, we would ideally save this bitmap to a file 
+                    // and get a URI. Here we'll just handle URI if picked from gallery.
+                    Toast.makeText(this, "Photo captured (URI logic simplified)", Toast.LENGTH_SHORT).show();
+                }
+            }
+    );
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_profile);
+
+        dbHelper = new DatabaseHelper(this);
+        sessionManager = new SessionManager(this);
+        int userId = sessionManager.getUserId();
+
+        ivProfile = findViewById(R.id.ivProfileImage);
+        etName = findViewById(R.id.etProfileName);
+        etPhone = findViewById(R.id.etProfilePhone);
+        etBirthdate = findViewById(R.id.etProfileBirthdate);
+        etPassword = findViewById(R.id.etProfilePassword);
+        btnUpdate = findViewById(R.id.btnUpdateProfile);
+
+        currentUser = dbHelper.getUserById(userId);
+        if (currentUser != null) {
+            loadUserData();
+        }
+
+        findViewById(R.id.fabEditPhoto).setOnClickListener(v -> showImagePickerDialog());
+        etBirthdate.setOnClickListener(v -> showDatePicker());
+        btnUpdate.setOnClickListener(v -> updateProfile());
+    }
+
+    private void loadUserData() {
+        etName.setText(currentUser.getName());
+        etPhone.setText(currentUser.getPhone());
+        etBirthdate.setText(currentUser.getBirthdate());
+        if (currentUser.getProfileImageUri() != null) {
+            ivProfile.setImageURI(Uri.parse(currentUser.getProfileImageUri()));
+        }
+    }
+
+    private void showImagePickerDialog() {
+        String[] options = {"Gallery", "Camera"};
+        new AlertDialog.Builder(this)
+                .setTitle("Select Profile Image")
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+                        pickImageLauncher.launch(intent);
+                    } else {
+                        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                        captureImageLauncher.launch(intent);
+                    }
+                })
+                .show();
+    }
+
+    private void showDatePicker() {
+        final Calendar c = Calendar.getInstance();
+        int year = c.get(Calendar.YEAR);
+        int month = c.get(Calendar.MONTH);
+        int day = c.get(Calendar.DAY_OF_MONTH);
+
+        DatePickerDialog datePickerDialog = new DatePickerDialog(this,
+                (view, year1, monthOfYear, dayOfMonth) -> etBirthdate.setText(dayOfMonth + "/" + (monthOfYear + 1) + "/" + year1),
+                year, month, day);
+        datePickerDialog.show();
+    }
+
+    private void updateProfile() {
+        String name = etName.getText().toString().trim();
+        String phone = etPhone.getText().toString().trim();
+        String birthdate = etBirthdate.getText().toString().trim();
+        String password = etPassword.getText().toString().trim();
+
+        if (name.isEmpty()) {
+            Toast.makeText(this, "Name is required", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        currentUser.setName(name);
+        currentUser.setPhone(phone);
+        currentUser.setBirthdate(birthdate);
+        if (selectedImageUri != null) {
+            currentUser.setProfileImageUri(selectedImageUri.toString());
+        }
+        if (!password.isEmpty()) {
+            currentUser.setPassword(password);
+        }
+
+        int result = dbHelper.updateUser(currentUser);
+        if (result > 0) {
+            Toast.makeText(this, "Profile updated successfully", Toast.LENGTH_SHORT).show();
+            finish();
+        } else {
+            Toast.makeText(this, "Update failed", Toast.LENGTH_SHORT).show();
+        }
+    }
+}

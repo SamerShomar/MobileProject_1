@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Branding -->
+    <color name="primary">#1E3A8A</color> <!-- Deep Royal Navy -->
+    <color name="primary_variant">#1E40AF</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- Accent & Action -->
+    <color name="accent">#6366F1</color> <!-- Indigo -->
+    <color name="secondary">#0D9488</color> <!-- Vibrant Teal -->
+    <color name="on_secondary">#FFFFFF</color>
+
+    <!-- Background & Surface -->
+    <color name="background">#F8FAFC</color> <!-- Off-white Slate -->
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#0F172A</color>
+    <color name="outline">#E2E8F0</color>
+
+    <!-- Priority Badges (Pastel Backgrounds) -->
+    <color name="bg_priority_high">#FEE2E2</color>
+    <color name="text_priority_high">#DC2626</color>
+
+    <color name="bg_priority_medium">#FEF3C7</color>
+    <color name="text_priority_medium">#D97706</color>
+
+    <color name="bg_priority_low">#DCFCE7</color>
+    <color name="text_priority_low">#16A34A</color>
+
+    <!-- UI Elements -->
+    <color name="card_shadow">#0A000000</color>
+    <color name="text_secondary">#64748B</color>
+</resources>
