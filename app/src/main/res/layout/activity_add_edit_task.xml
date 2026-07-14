@@ -36,13 +36,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvFormTitle"
             app:startIconDrawable="@android:drawable/ic_menu_edit"
-            app:startIconPadding="16dp"
             app:startIconTint="@color/primary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTaskTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingStart="45dp"
                 android:inputType="textCapSentences"
                 android:textColor="@color/on_surface" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -127,7 +127,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cardPriority"
             app:startIconDrawable="@android:drawable/ic_menu_my_calendar"
-            app:startIconPadding="16dp"
             app:startIconTint="@color/primary">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -135,6 +134,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clickable="true"
+                android:paddingStart="45dp"
                 android:focusable="false"
                 android:textColor="@color/on_surface" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -151,13 +151,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilDueDate"
             app:startIconDrawable="@android:drawable/ic_dialog_map"
-            app:startIconPadding="16dp"
             app:startIconTint="@color/primary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etLocation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingStart="45dp"
                 android:inputType="textPostalAddress"
                 android:textColor="@color/on_surface" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -175,7 +175,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilLocation"
             app:startIconDrawable="@android:drawable/ic_menu_agenda"
-            app:startIconPadding="16dp"
             app:startIconTint="@color/primary">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -184,6 +183,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="top"
                 android:inputType="textMultiLine"
+                android:paddingStart="45dp"
+                android:layout_marginTop="20dp"
                 android:minLines="3"
                 android:textColor="@color/on_surface" />
         </com.google.android.material.textfield.TextInputLayout>

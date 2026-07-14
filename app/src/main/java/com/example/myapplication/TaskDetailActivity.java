@@ -51,9 +51,21 @@ public class TaskDetailActivity extends AppCompatActivity {
             Intent intent = new Intent(TaskDetailActivity.this, AddEditTaskActivity.class);
             intent.putExtra("TASK_OBJECT", task);
             startActivity(intent);
-            finish(); // Finish this so we don't come back to old data
+            finish();
         });
-        btnDelete.setOnClickListener(v -> showDeleteConfirmation());
+
+        btnDelete.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Delete Task")
+                    .setMessage("Are you sure you want to delete this task?")
+                    .setPositiveButton("Delete", (dialog, which) -> {
+                        dbHelper.deleteTask(task.getTaskId());
+                        Toast.makeText(this, "Task deleted", Toast.LENGTH_SHORT).show();
+                        finish();
+                    })
+                    .setNegativeButton("Cancel", null)
+                    .show();
+        });
     }
 
     private void displayTaskDetails() {
@@ -88,21 +100,7 @@ public class TaskDetailActivity extends AppCompatActivity {
         if (mapIntent.resolveActivity(getPackageManager()) != null) {
             startActivity(mapIntent);
         } else {
-            // Fallback for browsers or other map apps
             startActivity(new Intent(Intent.ACTION_VIEW, gmmIntentUri));
         }
-    }
-
-    private void showDeleteConfirmation() {
-        new AlertDialog.Builder(this)
-                .setTitle("Delete Task")
-                .setMessage("Are you sure you want to delete this task?")
-                .setPositiveButton("Delete", (dialog, which) -> {
-                    dbHelper.deleteTask(task.getTaskId());
-                    Toast.makeText(this, "Task deleted", Toast.LENGTH_SHORT).show();
-                    finish();
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
     }
 }

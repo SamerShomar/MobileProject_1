@@ -20,6 +20,8 @@ import com.example.myapplication.models.User;
 import com.example.myapplication.utils.SessionManager;
 import com.google.android.material.textfield.TextInputEditText;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Calendar;
 
@@ -37,8 +39,18 @@ public class ProfileActivity extends AppCompatActivity {
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    selectedImageUri = result.getData().getData();
-                    ivProfile.setImageURI(selectedImageUri);
+                    Uri contentUri = result.getData().getData();
+                    if (contentUri != null) {
+                        try {
+                            // Load image from gallery and save it locally for permanent access
+                            Bitmap bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), contentUri);
+                            selectedImageUri = saveImageToInternalStorage(bitmap);
+                            ivProfile.setImageURI(selectedImageUri);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                            Toast.makeText(this, "Failed to load image", Toast.LENGTH_SHORT).show();
+                        }
+                    }
                 }
             }
     );
@@ -49,10 +61,11 @@ public class ProfileActivity extends AppCompatActivity {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
                     Bundle extras = result.getData().getExtras();
                     Bitmap imageBitmap = (Bitmap) extras.get("data");
-                    ivProfile.setImageBitmap(imageBitmap);
-                    // For simplicity in this academic project, we would ideally save this bitmap to a file 
-                    // and get a URI. Here we'll just handle URI if picked from gallery.
-                    Toast.makeText(this, "Photo captured (URI logic simplified)", Toast.LENGTH_SHORT).show();
+                    if (imageBitmap != null) {
+                        ivProfile.setImageBitmap(imageBitmap);
+                        // Save the captured image to a file and get the Uri
+                        selectedImageUri = saveImageToInternalStorage(imageBitmap);
+                    }
                 }
             }
     );
@@ -87,8 +100,15 @@ public class ProfileActivity extends AppCompatActivity {
         etName.setText(currentUser.getName());
         etPhone.setText(currentUser.getPhone());
         etBirthdate.setText(currentUser.getBirthdate());
-        if (currentUser.getProfileImageUri() != null) {
-            ivProfile.setImageURI(Uri.parse(currentUser.getProfileImageUri()));
+        
+        String imageUriStr = currentUser.getProfileImageUri();
+        if (imageUriStr != null && !imageUriStr.isEmpty()) {
+            try {
+                ivProfile.setImageURI(Uri.parse(imageUriStr));
+            } catch (Exception e) {
+                e.printStackTrace();
+                ivProfile.setImageResource(android.R.drawable.ic_menu_myplaces);
+            }
         }
     }
 
@@ -106,6 +126,21 @@ public class ProfileActivity extends AppCompatActivity {
                     }
                 })
                 .show();
+    }
+
+    private Uri saveImageToInternalStorage(Bitmap bitmap) {
+        File directory = new File(getFilesDir(), "profile_images");
+        if (!directory.exists()) {
+            directory.mkdirs();
+        }
+        File file = new File(directory, "profile_" + System.currentTimeMillis() + ".jpg");
+        try (FileOutputStream fos = new FileOutputStream(file)) {
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, fos);
+            return Uri.fromFile(file);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     private void showDatePicker() {
@@ -146,7 +181,7 @@ public class ProfileActivity extends AppCompatActivity {
             Toast.makeText(this, "Profile updated successfully", Toast.LENGTH_SHORT).show();
             finish();
         } else {
-            Toast.makeText(this, "Update failed", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Failed to update profile", Toast.LENGTH_SHORT).show();
         }
     }
 }

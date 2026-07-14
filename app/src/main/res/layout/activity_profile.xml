@@ -96,13 +96,14 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvPersonalLabel"
                     app:startIconDrawable="@android:drawable/ic_menu_edit"
-                    app:startIconPadding="16dp"
                     app:startIconTint="@color/primary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etProfileName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:paddingStart="45dp"
+
                         android:inputType="textPersonName"
                         android:textColor="@color/on_surface" />
                 </com.google.android.material.textfield.TextInputLayout>
@@ -119,7 +120,6 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tilProfileName"
                     app:startIconDrawable="@android:drawable/ic_menu_call"
-                    app:startIconPadding="16dp"
                     app:startIconTint="@color/primary">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -127,6 +127,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="phone"
+                        android:paddingStart="45dp"
+
                         android:textColor="@color/on_surface" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -142,7 +144,6 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tilProfilePhone"
                     app:startIconDrawable="@android:drawable/ic_menu_my_calendar"
-                    app:startIconPadding="16dp"
                     app:startIconTint="@color/primary">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -151,6 +152,7 @@
                         android:layout_height="wrap_content"
                         android:focusable="false"
                         android:clickable="true"
+                        android:paddingStart="45dp"
                         android:textColor="@color/on_surface" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -192,13 +194,13 @@
                     app:layout_constraintTop_toBottomOf="@id/tvSecurityLabel"
                     app:passwordToggleEnabled="true"
                     app:startIconDrawable="@android:drawable/ic_lock_lock"
-                    app:startIconPadding="16dp"
                     app:startIconTint="@color/primary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etProfilePassword"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:paddingStart="45dp"
                         android:inputType="textPassword"
                         android:textColor="@color/on_surface" />
                 </com.google.android.material.textfield.TextInputLayout>

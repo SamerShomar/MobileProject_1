@@ -75,6 +75,17 @@ public class AddEditTaskActivity extends AppCompatActivity {
         btnScanOCR = findViewById(R.id.btnScanOCR);
         tvFormTitle = findViewById(R.id.tvFormTitle);
 
+        // Initialize Spinners
+        ArrayAdapter<CharSequence> categoryAdapter = ArrayAdapter.createFromResource(this,
+                R.array.categories_array, android.R.layout.simple_spinner_item);
+        categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerCategory.setAdapter(categoryAdapter);
+
+        ArrayAdapter<CharSequence> priorityAdapter = ArrayAdapter.createFromResource(this,
+                R.array.priority_array, android.R.layout.simple_spinner_item);
+        priorityAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerPriority.setAdapter(priorityAdapter);
+
         etDueDate.setOnClickListener(v -> showDatePicker());
         btnScanOCR.setOnClickListener(v -> {
             Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
@@ -109,8 +120,12 @@ public class AddEditTaskActivity extends AppCompatActivity {
 
     private void setSpinnerValue(Spinner spinner, String value) {
         ArrayAdapter adapter = (ArrayAdapter) spinner.getAdapter();
-        int position = adapter.getPosition(value);
-        spinner.setSelection(position);
+        if (adapter != null) {
+            int position = adapter.getPosition(value);
+            if (position >= 0) {
+                spinner.setSelection(position);
+            }
+        }
     }
 
     private void showDatePicker() {
@@ -148,8 +163,12 @@ public class AddEditTaskActivity extends AppCompatActivity {
         String date = etDueDate.getText().toString().trim();
         String location = etLocation.getText().toString().trim();
         String notes = etNotes.getText().toString().trim();
-        String category = spinnerCategory.getSelectedItem().toString();
-        String priority = spinnerPriority.getSelectedItem().toString();
+        
+        Object selectedCategory = spinnerCategory.getSelectedItem();
+        Object selectedPriority = spinnerPriority.getSelectedItem();
+        
+        String category = selectedCategory != null ? selectedCategory.toString() : "";
+        String priority = selectedPriority != null ? selectedPriority.toString() : "";
 
         if (title.isEmpty()) {
             Toast.makeText(this, "Title is required", Toast.LENGTH_SHORT).show();

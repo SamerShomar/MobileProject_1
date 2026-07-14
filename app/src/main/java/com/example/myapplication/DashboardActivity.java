@@ -1,17 +1,19 @@
 package com.example.myapplication;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.myapplication.database.DatabaseHelper;
 import com.example.myapplication.models.User;
 import com.example.myapplication.utils.SessionManager;
-import com.google.android.material.card.MaterialCardView;
 
 public class DashboardActivity extends AppCompatActivity {
 
     private TextView tvWelcome, tvTotalTasks, tvHighPriority;
+    private ImageView ivProfileIcon;
     private DatabaseHelper dbHelper;
     private SessionManager sessionManager;
     private int userId;
@@ -28,12 +30,13 @@ public class DashboardActivity extends AppCompatActivity {
         tvWelcome = findViewById(R.id.tvWelcome);
         tvTotalTasks = findViewById(R.id.tvTotalTasks);
         tvHighPriority = findViewById(R.id.tvHighPriority);
+        ivProfileIcon = findViewById(R.id.ivProfileIcon);
 
         setupUser();
         setupStats();
         setupCategories();
 
-        findViewById(R.id.ivProfileIcon).setOnClickListener(v -> {
+        ivProfileIcon.setOnClickListener(v -> {
             startActivity(new Intent(DashboardActivity.this, ProfileActivity.class));
         });
 
@@ -47,6 +50,7 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        setupUser();  // Refresh user info/photo when returning
         setupStats(); // Refresh stats when returning to dashboard
     }
 
@@ -54,6 +58,16 @@ public class DashboardActivity extends AppCompatActivity {
         User user = dbHelper.getUserById(userId);
         if (user != null) {
             tvWelcome.setText("Welcome, " + user.getName() + "!");
+            
+            String imageUriStr = user.getProfileImageUri();
+            if (imageUriStr != null && !imageUriStr.isEmpty()) {
+                try {
+                    ivProfileIcon.setImageURI(Uri.parse(imageUriStr));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    ivProfileIcon.setImageResource(android.R.drawable.ic_menu_myplaces);
+                }
+            }
         }
     }
 

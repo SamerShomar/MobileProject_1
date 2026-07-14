@@ -94,6 +94,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return db.insert(TABLE_USERS, null, values);
     }
 
+    public int updateUser(User user) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_USER_NAME, user.getName());
+        values.put(COL_USER_PHONE, user.getPhone());
+        values.put(COL_USER_BIRTHDATE, user.getBirthdate());
+        values.put(COL_USER_PASSWORD, user.getPassword());
+        values.put(COL_USER_IMAGE, user.getProfileImageUri());
+
+        return db.update(TABLE_USERS, values, COL_USER_ID + " = ?",
+                new String[]{String.valueOf(user.getUserId())});
+    }
+
     public User checkLogin(String identifier, String password) {
         SQLiteDatabase db = this.getReadableDatabase();
         String selection = "(" + COL_USER_USERNAME + "=? OR " + COL_USER_EMAIL + "=?) AND " + COL_USER_PASSWORD + "=?";
@@ -150,6 +163,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COL_TASK_NOTES, task.getNotes());
         values.put(COL_TASK_LOCATION, task.getLocationAddress());
         return db.insert(TABLE_TASKS, null, values);
+    }
+
+    public int updateTask(Task task) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_TASK_TITLE, task.getTitle());
+        values.put(COL_TASK_CATEGORY, task.getCategory());
+        values.put(COL_TASK_PRIORITY, task.getPriority());
+        values.put(COL_TASK_DUE_DATE, task.getDueDate());
+        values.put(COL_TASK_NOTES, task.getNotes());
+        values.put(COL_TASK_LOCATION, task.getLocationAddress());
+
+        return db.update(TABLE_TASKS, values, COL_TASK_ID + " = ?",
+                new String[]{String.valueOf(task.getTaskId())});
+    }
+
+    public int deleteTask(int taskId) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        return db.delete(TABLE_TASKS, COL_TASK_ID + " = ?",
+                new String[]{String.valueOf(taskId)});
     }
 
     public List<Task> getTasksByCategory(int userId, String category) {
