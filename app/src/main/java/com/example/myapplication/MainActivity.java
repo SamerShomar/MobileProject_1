@@ -15,7 +15,6 @@ public class MainActivity extends AppCompatActivity {
 
         SessionManager sessionManager = new SessionManager(this);
 
-        // Splash Screen logic: Redirect after 2 seconds
         new Handler().postDelayed(() -> {
             if (sessionManager.isLoggedIn()) {
                 startActivity(new Intent(MainActivity.this, DashboardActivity.class));

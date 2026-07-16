@@ -150,7 +150,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return null;
     }
 
-    // --- TASK CRUD ---
 
     public long addTask(Task task) {
         SQLiteDatabase db = this.getWritableDatabase();

@@ -50,8 +50,8 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        setupUser();  // Refresh user info/photo when returning
-        setupStats(); // Refresh stats when returning to dashboard
+        setupUser();
+        setupStats();
     }
 
     private void setupUser() {

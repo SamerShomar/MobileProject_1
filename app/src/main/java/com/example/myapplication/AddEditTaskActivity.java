@@ -75,7 +75,6 @@ public class AddEditTaskActivity extends AppCompatActivity {
         btnScanOCR = findViewById(R.id.btnScanOCR);
         tvFormTitle = findViewById(R.id.tvFormTitle);
 
-        // Initialize Spinners
         ArrayAdapter<CharSequence> categoryAdapter = ArrayAdapter.createFromResource(this,
                 R.array.categories_array, android.R.layout.simple_spinner_item);
         categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -92,14 +91,12 @@ public class AddEditTaskActivity extends AppCompatActivity {
             cameraLauncher.launch(takePictureIntent);
         });
 
-        // Check if we are editing
         if (getIntent().hasExtra("TASK_OBJECT")) {
             isEditMode = true;
             existingTask = getIntent().getParcelableExtra("TASK_OBJECT");
             populateFields();
             tvFormTitle.setText("Edit Task");
         } else {
-            // Pre-select category if passed from TaskList
             String category = getIntent().getStringExtra("CATEGORY");
             if (category != null) {
                 setSpinnerValue(spinnerCategory, category);
