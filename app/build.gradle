@@ -62,27 +62,3 @@ tasks.register('jacocoTestReport', JacocoReport) {
     sourceDirectories.setFrom(files('src/main/java'))
     executionData.setFrom(fileTree(dir: layout.buildDirectory, includes: ['outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec']))
 }
-
-// ---- JaCoCo coverage report (needed by CI) ----
-apply plugin: 'jacoco'
-
-android {
-    buildTypes {
-        debug {
-            enableUnitTestCoverage true
-        }
-    }
-}
-
-tasks.register('jacocoTestReport', JacocoReport) {
-    group = 'verification'
-    dependsOn 'testDebugUnitTest'
-    reports {
-        xml.required = true
-        html.required = true
-    }
-    def excludes = ['**/R.class', '**/R$*.class', '**/BuildConfig.*', '**/Manifest*.*', '**/*Test*.*']
-    classDirectories.setFrom(fileTree(dir: layout.buildDirectory.dir('intermediates/javac/debug/compileDebugJavaWithJavac/classes'), excludes: excludes))
-    sourceDirectories.setFrom(files('src/main/java'))
-    executionData.setFrom(fileTree(dir: layout.buildDirectory, includes: ['outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec']))
-}
